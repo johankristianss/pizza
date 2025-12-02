@@ -1,0 +1,12 @@
+apiVersion: v2
+name: pizzapp
+description: The Iron Pizzeria - A Game of Thrones themed pizza ordering app
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - pizza
+  - react
+  - frontend
+maintainers:
+  - name: Johan

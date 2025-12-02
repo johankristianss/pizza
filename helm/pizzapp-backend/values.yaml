@@ -1,0 +1,36 @@
+replicaCount: 2
+
+image:
+  repository: johan/pizza-backend
+  pullPolicy: Always
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: api.pizza.ltu-m7011e-johan.se
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: pizzapp-backend-tls
+      hosts:
+        - api.pizza.ltu-m7011e-johan.se
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+postgresql:
+  password: pizzappuser123

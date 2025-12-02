@@ -1,0 +1,18 @@
+🍕 The Iron Pizzeria has been deployed!
+
+"When you play the game of pizzas, you win or you starve."
+
+{{- if .Values.ingress.enabled }}
+Your pizza ordering app is available at:
+{{- range .Values.ingress.hosts }}
+  https://{{ .host }}
+{{- end }}
+{{- end }}
+
+To check the deployment status:
+  kubectl get pods -l app.kubernetes.io/name={{ include "pizzapp.name" . }}
+
+To view logs:
+  kubectl logs -l app.kubernetes.io/name={{ include "pizzapp.name" . }}
+
+Valar Pizzaeris! 🐉
